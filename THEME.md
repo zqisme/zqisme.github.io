@@ -100,3 +100,4 @@ THEME.md
 - `tools/seo.mjs` 会给 `site.css` / `site.js` 自动追加内容指纹（`?v=xxxxxxxx`），改样式后无需手动清缓存。
 - `templates/base.html` 中的 `ICON` 是内联 SVG 路径表，增删图标时改这里即可，不再依赖 Gmeek 按页传入的 `IconList`。
 - 文章摘要来自构建后的正文首段；纯图片文章可能没有摘要，这是预期行为。
+- `site.js` 里生成站内链接必须带 `SITE.homeUrl` 前缀（如上下篇导航用 `base + "/" + postUrl`）。文章页位于 `/post/` 下，写成相对 `post/xxx.html` 会被解析成 `/post/post/xxx.html` 而 404。
