@@ -501,7 +501,7 @@
             if (!pv) { return; }
             Array.prototype.forEach.call(pv.childNodes, function (node) {
                 if (node.nodeType === 3) {
-                    var next = node.nodeValue.replace(/[\s·•]+$/, "");
+                    var next = node.nodeValue.replace(/[·•]\s*$/, "");
                     if (next !== node.nodeValue) { node.nodeValue = next; }
                 }
             });
