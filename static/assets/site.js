@@ -494,9 +494,32 @@
         });
     }
 
+    /* ---------- 页脚统计：清掉 GmeekVercount 注入的尾部 • ---------- */
+    function initStatsCleanup() {
+        function clean() {
+            var pv = document.getElementById("busuanzi_container_site_pv");
+            if (!pv) { return; }
+            Array.prototype.forEach.call(pv.childNodes, function (node) {
+                if (node.nodeType === 3) {
+                    var next = node.nodeValue.replace(/[\s·•]+$/, "");
+                    if (next !== node.nodeValue) { node.nodeValue = next; }
+                }
+            });
+        }
+        clean();
+        window.addEventListener("load", clean);
+        if (window.MutationObserver) {
+            var footer = document.getElementById("footer");
+            if (footer) {
+                new MutationObserver(clean).observe(footer, { childList: true, subtree: true, characterData: true });
+            }
+        }
+    }
+
     /* ---------- 启动 ---------- */
     document.addEventListener("DOMContentLoaded", function () {
         initScrollUI();
+        initStatsCleanup();
         if (page === "post") { initPost(); }
         else if (page === "archive") { initArchive(); }
     });
