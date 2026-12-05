@@ -16,11 +16,13 @@ on:
         required: false
         default: ""
   issues:
-    # opened/edited/reopened/labeled/unlabeled/pinned/unpinned 走增量（只重建这一篇）
+    # 只保留内容变更：opened/edited/reopened 走增量（只重建这一篇）
     # closed/deleted/transferred 走全量（issue 已不可见，必须整体重建才能摘掉旧文章）
-    types: [opened, edited, reopened, closed, deleted, transferred, labeled, unlabeled, pinned, unpinned]
+    # 标签/置顶变更不再逐次触发：批量打标签会被识别成高频自动化操作（见 Meekdai/Gmeek#325），
+    # 改完标签或置顶后手动 workflow_dispatch 一次，或等月度巡检兜底
+    types: [opened, edited, reopened, closed, deleted, transferred]
   schedule:
-    - cron: "0 16 * * 0"      # 每周一次：UTC 周日 16:00 = 北京时间周一 00:00
+    - cron: "0 16 1 * *"      # 每月一次兜底巡检：UTC 1 日 16:00 = 北京时间 2 日 00:00
 
 # 串行化构建：定时 / issue / push 同时触发时避免并发改写 docs/ 再抢推；
 # 取消排队中的旧任务不丢数据 —— 每次构建都从 issues 重新生成，推送是原子的
