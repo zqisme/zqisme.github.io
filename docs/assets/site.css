@@ -1634,3 +1634,19 @@ a.tag:hover {
     }
     .post-link { padding: 0 0 8pt; }
 }
+
+/* ---------- 细节修复 ---------- */
+/* 无摘要卡片与有摘要卡片保持相近高度 */
+.post-link { min-height: 5.5rem; }
+
+/* 正文表格首列给中文短语留出宽度，避免每行只放 2–3 个字 */
+.prose table th:first-child,
+.prose table td:first-child { min-width: 8.5rem; }
+
+@media (max-width: 640px) {
+    .post-link { min-height: 5rem; }
+}
+
+@media print {
+    .post-link { min-height: 0; }
+}
