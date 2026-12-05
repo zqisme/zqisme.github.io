@@ -4,7 +4,7 @@
 `sustech.edu.cn` 镜像上的 Primer CSS，而该请求会被浏览器以 `ERR_BLOCKED_BY_ORB`
 拦截，整站因此退化为无样式列表；该文件本身也高达 832 KB。
 
-现在站点使用**自托管**的 `assets/site.css`（约 31 KB）和 `assets/site.js`（约 20 KB），
+现在站点使用**自托管**的 `assets/site.css`（约 45 KB）和 `assets/site.js`（约 20 KB），
 不再依赖任何外部 CSS/字体，离线/被墙环境也能正常显示。
 
 ## 改了什么
@@ -49,6 +49,15 @@
   - 修复 `cp -a docs $WORKSPACE` 在目标 `docs/` 已存在时可能嵌套成 `docs/docs` 的问题，
     改用 `rsync -a --delete`。
 - `config.json`：`primerCSS` 置空；Vercount 脚本改为 `defer`。
+
+## 2026-12 Material Design 3 改造
+
+在原有自托管主题上做「纯 CSS 视觉重皮」，未改 DOM 结构、未引入任何依赖，`site.js` 与 `tools/seo.mjs` 一行未动。
+
+- **令牌**：`site.css` 顶部新增 `--md-sys-color-*` / `--md-sys-shape-*` / `--md-sys-elevation-*`，以 `#a43b50` 为 seed 生成亮/暗两套；旧变量（`--bg`、`--surface`、`--accent` 等）保留为令牌别名，原有 1200+ 行规则不用重写。
+- **组件层**：文件末尾追加 MD3 覆盖层——文章列表改 Filled Card、标签改 Chip、分页/评论按钮改 Tonal Button、搜索框改 pill Search Bar、回顶按钮改 FAB、TOC/代码块/引用块/上下篇统一圆角与表面层级。
+- **不变**：正文行高仍为 1.86（中文长文优先，未照搬 MD3 的 1.5）；标题保留衬线；三态主题切换、打印样式、减弱动效逻辑不变。
+- **注意**：`--accent-soft` 必须保持半透明（hover 底 / 焦点环 / `<mark>` 高亮共用），不能换成不透明的 `primary-container`；改色时三处主题块（`:root`、`[data-color-mode="dark"]`、auto 媒体查询）要同步。
 
 ## 文件结构
 

@@ -24,8 +24,8 @@
 <title>{% block title %}{{ blogBase['title'] }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ blogBase['subTitle']|e }}{% endblock %}">
 <link rel="canonical" href="{% block canonical %}{{ blogBase['homeUrl'] }}{% endblock %}">
-<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcf8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171213" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="{{ blogBase['title']|e }}">
 <meta property="og:locale" content="{{ 'zh_CN' if blogBase['i18n']=='CN' else ('ru_RU' if blogBase['i18n']=='RU' else 'en_US') }}">
 <meta name="twitter:card" content="summary">
@@ -115,8 +115,8 @@ var SiteIcons = {
 var utterancesLoad = 0;
 
 var themeSettings = {
-    "dark": ["dark", "moon", "#e79aa9", "dark-blue"],
-    "light": ["light", "sun", "#a63d52", "github-light"],
+    "dark": ["dark", "moon", "#ffb2be", "dark-blue"],
+    "light": ["light", "sun", "#a43b50", "github-light"],
     "auto": ["auto", "sync", "", "preferred-color-scheme"]
 };
 function currentThemeMode() {
