@@ -269,10 +269,10 @@
             var older = items[index + 1];
             var html = "";
             if (newer) {
-                html += '<a class="prev" href="' + esc(newer.postUrl) + '"><span class="nav-dir">← 较新一篇</span><span class="nav-title">' + esc(newer.postTitle) + "</span></a>";
+                html += '<a class="prev" href="' + esc(base + "/" + newer.postUrl) + '"><span class="nav-dir">← 较新一篇</span><span class="nav-title">' + esc(newer.postTitle) + "</span></a>";
             }
             if (older) {
-                html += '<a class="next" href="' + esc(older.postUrl) + '"><span class="nav-dir">较早一篇 →</span><span class="nav-title">' + esc(older.postTitle) + "</span></a>";
+                html += '<a class="next" href="' + esc(base + "/" + older.postUrl) + '"><span class="nav-dir">较早一篇 →</span><span class="nav-title">' + esc(older.postTitle) + "</span></a>";
             }
             nav.innerHTML = html;
         }).catch(function () {});
