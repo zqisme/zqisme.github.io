@@ -8,6 +8,7 @@ on:
       - static/**
       - templates/**
       - tools/**
+      - vendor/**
       - .github/workflows/Gmeek.yml
   workflow_dispatch:
     inputs:
@@ -58,22 +59,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Clone source code
-        run: |
-          set -euo pipefail
-          GMEEK_VERSION="$(jq -r '.GMEEK_VERSION // "last"' config.json)"
-          git clone https://github.com/Meekdai/Gmeek.git /opt/Gmeek
-          cd /opt/Gmeek
-          if [ "$GMEEK_VERSION" = "last" ]; then
-            GMEEK_VERSION="$(git describe --tags "$(git rev-list --tags --max-count=1)")"
-          fi
-          git checkout "$GMEEK_VERSION"
-          echo "Gmeek version: $GMEEK_VERSION ($(git rev-parse --short HEAD))"
-
       - name: Install dependencies
         run: |
           set -euo pipefail
-          pip install -r /opt/Gmeek/requirements.txt "PyGithub<3"
+          python -m pip install --upgrade pip
+          pip install -r vendor/gmeek/requirements.txt
 
       - name: Generate new html
         env:
@@ -88,16 +78,16 @@ jobs:
           case "$EVENT_ACTION" in
             closed|deleted|transferred) ISSUE_NUMBER="" ;;
           esac
-          # 排除 .git：别用仓库的 git 元数据覆盖 /opt/Gmeek/.git
-          rsync -a --exclude=.git ./ /opt/Gmeek/
-          cd /opt/Gmeek
-          python Gmeek.py "$GH_TOKEN" "${{ github.repository }}" --issue_number "$ISSUE_NUMBER"
-          # 用 rsync 而不是 cp -a：cp 在目标 docs/ 已存在时会嵌套成 docs/docs，
-          # 增量构建下尤其容易悄悄发生；rsync --delete 顺带清掉已删除文章。
-          mkdir -p "${{ github.workspace }}/docs" "${{ github.workspace }}/backup"
-          rsync -a --delete /opt/Gmeek/docs/ "${{ github.workspace }}/docs/"
-          rsync -a --delete /opt/Gmeek/backup/ "${{ github.workspace }}/backup/"
-          cp /opt/Gmeek/blogBase.json "${{ github.workspace }}/blogBase.json"
+          python vendor/gmeek/Gmeek.py "$GH_TOKEN" "${{ github.repository }}" --issue_number "$ISSUE_NUMBER"
+
+      - name: Report markdown cache
+        run: |
+          set -euo pipefail
+          count=0
+          if [ -d .gmeek-cache/markdown ]; then
+            count=$(find .gmeek-cache/markdown -name '*.html' | wc -l)
+          fi
+          echo "markdown cache entries: $count"
 
       - name: Post-process SEO and search index
         run: |

@@ -1,0 +1,6 @@
+PyGithub<3
+requests<3
+xpinyin
+feedgen
+Jinja2<4
+transliterate
